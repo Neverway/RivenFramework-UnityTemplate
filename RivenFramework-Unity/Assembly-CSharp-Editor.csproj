@@ -934,6 +934,9 @@
      <Reference Include="Unity.VisualScripting.Core.Editor">
      <HintPath>/home/lizband/Desktop/Repositories/RivenFramework-Unity/RivenFramework-Unity/Library/ScriptAssemblies/Unity.VisualScripting.Core.Editor.dll</HintPath>
      </Reference>
+     <Reference Include="UnityEngine.UI">
+     <HintPath>/home/lizband/Desktop/Repositories/RivenFramework-Unity/RivenFramework-Unity/Library/ScriptAssemblies/UnityEngine.UI.dll</HintPath>
+     </Reference>
      <Reference Include="Unity.InternalAPIEditorBridge.005">
      <HintPath>/home/lizband/Desktop/Repositories/RivenFramework-Unity/RivenFramework-Unity/Library/ScriptAssemblies/Unity.InternalAPIEditorBridge.005.dll</HintPath>
      </Reference>
@@ -945,9 +948,6 @@
      </Reference>
      <Reference Include="Unity.2D.Common.Runtime">
      <HintPath>/home/lizband/Desktop/Repositories/RivenFramework-Unity/RivenFramework-Unity/Library/ScriptAssemblies/Unity.2D.Common.Runtime.dll</HintPath>
-     </Reference>
-     <Reference Include="UnityEngine.UI">
-     <HintPath>/home/lizband/Desktop/Repositories/RivenFramework-Unity/RivenFramework-Unity/Library/ScriptAssemblies/UnityEngine.UI.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Timeline">
      <HintPath>/home/lizband/Desktop/Repositories/RivenFramework-Unity/RivenFramework-Unity/Library/ScriptAssemblies/Unity.Timeline.dll</HintPath>

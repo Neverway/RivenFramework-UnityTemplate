@@ -203,8 +203,8 @@
      <Compile Include="Assets/Resources/Other/IntegratableSystems/ErryLib/MonoTask/EveryUpdate.cs" />
      <Compile Include="Assets/Resources/Other/IntegratableSystems/NyNetBridge/NetConnect1.0/WB_NetKillFeed.cs" />
      <Compile Include="Assets/Packages/DynamicBone/Scripts/DynamicBonePlaneCollider.cs" />
-     <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Brushes/Volumes/TriggerVolume/TriggerVolumeEvent.cs" />
      <Compile Include="Assets/Resources/Other/IntegratableSystems/ErryLib/CoreAttributes/BoxAttribute.cs" />
+     <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Brushes/Volumes/TriggerVolume/TriggerVolumeEvent.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Brushes/Volumes/PhysicsVolume/PhysicsVolumeComponent.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Importers/Quake1/MapImporter.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/CurrentSettings.cs" />
@@ -1405,6 +1405,9 @@
      <Reference Include="Unity.VisualScripting.Core.Editor">
      <HintPath>/home/lizband/Desktop/Repositories/RivenFramework-Unity/RivenFramework-Unity/Library/ScriptAssemblies/Unity.VisualScripting.Core.Editor.dll</HintPath>
      </Reference>
+     <Reference Include="UnityEngine.UI">
+     <HintPath>/home/lizband/Desktop/Repositories/RivenFramework-Unity/RivenFramework-Unity/Library/ScriptAssemblies/UnityEngine.UI.dll</HintPath>
+     </Reference>
      <Reference Include="Unity.InternalAPIEditorBridge.005">
      <HintPath>/home/lizband/Desktop/Repositories/RivenFramework-Unity/RivenFramework-Unity/Library/ScriptAssemblies/Unity.InternalAPIEditorBridge.005.dll</HintPath>
      </Reference>
@@ -1416,9 +1419,6 @@
      </Reference>
      <Reference Include="Unity.2D.Common.Runtime">
      <HintPath>/home/lizband/Desktop/Repositories/RivenFramework-Unity/RivenFramework-Unity/Library/ScriptAssemblies/Unity.2D.Common.Runtime.dll</HintPath>
-     </Reference>
-     <Reference Include="UnityEngine.UI">
-     <HintPath>/home/lizband/Desktop/Repositories/RivenFramework-Unity/RivenFramework-Unity/Library/ScriptAssemblies/UnityEngine.UI.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Timeline">
      <HintPath>/home/lizband/Desktop/Repositories/RivenFramework-Unity/RivenFramework-Unity/Library/ScriptAssemblies/Unity.Timeline.dll</HintPath>
