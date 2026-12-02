@@ -16,6 +16,7 @@
     "com.unity.visualscripting": "1.9.4",
     "com.wooshii.foldericons": "https://github.com/WooshiiDev/Unity-Folder-Icons.git",
     "com.yasirkula.simplefilebrowser": "https://github.com/yasirkula/UnitySimpleFileBrowser.git",
+    "com.gasgiant.markupattributes": "https://github.com/gasgiant/Markup-Attributes.git#upm",
     "com.unity.modules.ai": "1.0.0",
     "com.unity.modules.androidjni": "1.0.0",
     "com.unity.modules.animation": "1.0.0",
