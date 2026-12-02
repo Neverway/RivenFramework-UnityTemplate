@@ -65,11 +65,13 @@
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Editor/Utilities/UtilityShortcuts.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Editor/Inspectors/CompoundBrushInspector.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Editor/ExpandPropertiesDrawer.cs" />
+     <Compile Include="Assets/Resources/Scripts/TextboxSystem/Editor/Char_PortraitEmotionReferenceDrawer.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Brushes/CompoundBrushes/Editor/CurvedStairBrushInspector.cs" />
      <Folder Include="Assets/Packages/SabreCSG-master/Scripts/Editor/Inspectors" />
      <Folder Include="Assets/Resources/Scripts/EditorTools/Editor" />
      <Folder Include="Packages/com.neverway.riven/Editor" />
      <Folder Include="Assets/Packages/SabreCSG-master/Scripts/Editor" />
+     <Folder Include="Assets/Resources/Scripts/TextboxSystem/Editor" />
      <Folder Include="Assets/Packages/SabreCSG-master/Scripts/Brushes/CompoundBrushes/Editor" />
      <Folder Include="Assets/Packages/SabreCSG-master/Scripts/Compatibility/Editor" />
      <Folder Include="Packages/com.neverway.riven/Editor/Tools" />
