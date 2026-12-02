@@ -1036,6 +1036,10 @@
       <Project>{d3445975-723f-08ca-5402-8b0b2470c36d}</Project>
       <Name>LogicValues.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="DevTools.csproj">
+      <Project>{e84a44d7-e123-927e-054d-25763d8cd9cd}</Project>
+      <Name>DevTools</Name>
+    </ProjectReference>
     <ProjectReference Include="BzKovSoft.ObjectSlicer.Samples.csproj">
       <Project>{7469f543-dec5-1e1d-c8ec-c0c0c45e9334}</Project>
       <Name>BzKovSoft.ObjectSlicer.Samples</Name>

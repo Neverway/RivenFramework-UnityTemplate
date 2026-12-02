@@ -71,6 +71,7 @@
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Importers/ValveMapFormat2006/VmfSolidSide.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Tools/VertexEditor.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Importers/Quake1/MapEntity.cs" />
+     <Compile Include="Assets/Resources/Widgets/DevMenu/WB_DevMenu.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/UI/SabreGUILayout.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Importers/Quake1/MapWorldConverter.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Brushes/CompoundBrushes/CurvedStairBrush.cs" />
@@ -151,6 +152,7 @@
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Importers/ValveMapFormat2006/VmfWorldConverter.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Brushes/Volumes/PhysicsVolume/PhysicsVolumeForceSpace.cs" />
      <Compile Include="Assets/Packages/DOTween/Modules/DOTweenModuleEPOOutline.cs" />
+     <Compile Include="Assets/Resources/Scripts/Screenshot.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Importers/UnrealGold/T3dPolygon.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Geometry/BrushFactory.cs" />
      <Compile Include="Assets/Packages/SabreCSG-master/Scripts/Core/BuildMetrics.cs" />
@@ -382,8 +384,10 @@
      <Folder Include="Assets/Packages/Samples/Folder Icons/0.1.3" />
      <Folder Include="Assets/Resources/Scripts" />
      <None Include="Assets/Packages/SabreCSG-master/Shaders/Preview.shader" />
+     <Folder Include="Assets/Resources/Widgets/Framework" />
      <Folder Include="Assets/Packages/Xelu_Prompts/Others/Ouya" />
      <Folder Include="Assets/AddressableAssetsData/DataBuilders" />
+     <Folder Include="Assets/Resources/Objects/Generated/Level" />
      <Folder Include="Assets/Resources/Objects/Animations" />
      <Folder Include="Packages/com.neverway.riven/_Resources_/Objects/Animations" />
      <Folder Include="Assets/Resources/Sprites/LocalizationFlags" />
@@ -393,6 +397,7 @@
      <Folder Include="Assets/TextMesh Pro/Fonts" />
      <Folder Include="Assets/Packages/SabreCSG-master/Scripts/Core/Dictionaries" />
      <Folder Include="Assets/Packages/Xelu_Prompts/Keyboard &amp; Mouse/Light" />
+     <Folder Include="Assets/Resources/Widgets/DevMenu" />
      <Folder Include="Assets/Resources/Objects/Generated" />
      <Folder Include="Assets/Packages/QuickOutline/Resources/Shaders" />
      <Folder Include="Assets/Packages/SabreCSG-master/Example Materials/Textures/Glass" />
@@ -413,6 +418,7 @@
      <Folder Include="Assets/Resources/Models/Materials/DevOrientation" />
      <Folder Include="Packages/com.neverway.riven/_Resources_/Sprites/Widgets/Materials" />
      <Folder Include="Assets/Resources/Materials/Developer/DevMats" />
+     <Folder Include="Assets/Resources" />
      <Folder Include="Assets/Packages/SabreCSG-master/Scripts/Core/CSG" />
      <Folder Include="Assets/TextMesh Pro/Sprites" />
      <Folder Include="Packages/com.neverway.riven/_WidgetComponents" />
@@ -463,7 +469,6 @@
      <Folder Include="Packages/com.neverway.riven/NEW/WidgetElements" />
      <None Include="Assets/Resources/LocalizationFiles/OLD/CorGeo_Dialouge_EN.json" />
      <Folder Include="Packages/com.neverway.riven/Resources/Levels" />
-     <Folder Include="Assets/Resources" />
      <Folder Include="Packages/com.neverway.riven/Resources/Sprites/VeryImportantDoNotDelete/Materials" />
      <Folder Include="Packages/com.neverway.riven/EasyEditorGUI" />
      <Folder Include="Packages/com.neverway.riven/_Resources_/LocalizationFiles/Framework_Menus" />
@@ -1379,6 +1384,10 @@
     <ProjectReference Include="LogicValues.Editor.csproj">
       <Project>{d3445975-723f-08ca-5402-8b0b2470c36d}</Project>
       <Name>LogicValues.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="DevTools.csproj">
+      <Project>{e84a44d7-e123-927e-054d-25763d8cd9cd}</Project>
+      <Name>DevTools</Name>
     </ProjectReference>
     <ProjectReference Include="BzKovSoft.ObjectSlicer.Samples.csproj">
       <Project>{7469f543-dec5-1e1d-c8ec-c0c0c45e9334}</Project>
