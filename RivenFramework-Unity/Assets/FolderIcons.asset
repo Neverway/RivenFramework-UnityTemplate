@@ -29,7 +29,7 @@ MonoBehaviour:
     overlayIcon: {fileID: 2800000, guid: a160a35dc36977260a667abe9a364aab, type: 3}
   - folder: {fileID: 102900000, guid: 29482d08ed05e15f19022bbbc5fddcb3, type: 3}
     folderIcon: {fileID: 2800000, guid: d80c366f4c933a0d2926f1696fb09d89, type: 3}
-    overlayIcon: {fileID: 0}
+    overlayIcon: {fileID: 2800000, guid: 37b9e4cde876c8ac28c715d4a77116e7, type: 3}
   - folder: {fileID: 102900000, guid: e63c661c60664b9fa2412973c59bc5b1, type: 3}
     folderIcon: {fileID: 2800000, guid: ecce29e09771ff0e896653b9f50dc97b, type: 3}
     overlayIcon: {fileID: 2800000, guid: 48bc53a7aee258127a7a4d31ec04b0a0, type: 3}
@@ -63,3 +63,6 @@ MonoBehaviour:
   - folder: {fileID: 102900000, guid: 03398b3e0df7d19afa532406261c65f9, type: 3}
     folderIcon: {fileID: 2800000, guid: f18ee7d29003e3516bcca388dfc8c3a1, type: 3}
     overlayIcon: {fileID: 2800000, guid: 007cdcabc5a7cbc848c9590dfa1110b3, type: 3}
+  - folder: {fileID: 102900000, guid: 5c6f18d8a0eb3d789ad0355c83325510, type: 3}
+    folderIcon: {fileID: 2800000, guid: d80c366f4c933a0d2926f1696fb09d89, type: 3}
+    overlayIcon: {fileID: 2800000, guid: 8e9ca75b199080792a636098deab554f, type: 3}
