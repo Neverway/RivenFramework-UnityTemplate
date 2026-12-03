@@ -44,9 +44,10 @@ public class FPPawn_NPCWolf : FPPawn
         viewPoint = transform.Find("ViewPoint");
     }
 
-    public void FixedUpdate()
+    protected override void FixedUpdate()
     {
-        if (isPaused || isDead) return;
+        base.FixedUpdate();
+        if (IsPaused || isDead) return;
         action.Look(this, ((FPPawnStats)currentStats).lookRange);
         closestAlly = action.GetClosest(this, visibleAllies);
         targetEnemy = action.GetClosest(this, visibleHostiles);

@@ -17,9 +17,6 @@ public class PolymorphicDrawer : PropertyDrawer
     public static GUIStyle popupStyle;
     public static GUIStyle popupStyleIfNull;
     private bool? _drawContentCached;
-    private PolymorphicAttribute polymorphicAttribute;
-    private MethodInfo listFilterMethod;
-    private object listFilterTargetObject;
     public bool drawContent { 
         get 
         { 
@@ -32,7 +29,7 @@ public class PolymorphicDrawer : PropertyDrawer
                 foreach (AttributeInfo attributes in fieldInfo.GetCachedAttributeUsages())
                 {
                     if (attributes.Attribute.GetType()
-                        .HasAttribute<AttributeNeedsPolymorphicDrawerToIgnoreContentsButDrawDropdownAttribute>()) // <= Errynei, this name is beautiful
+                        .HasAttribute<AttributeNeedsPolymorphicDrawerToIgnoreContentsButDrawDropdownAttribute>())
                     {
                         _drawContentCached = false; break;
                     }
@@ -47,22 +44,6 @@ public class PolymorphicDrawer : PropertyDrawer
     {
         EditorGUI.BeginProperty(position, label, property);
 
-        if (attribute is PolymorphicAttribute polyAt)
-        {
-            polymorphicAttribute = polyAt;
-            string tag = polymorphicAttribute.filterMethodReferenceTag;
-
-            if (tag != null 
-                && ReferenceTagAttribute.TryGet(tag, out MethodInfo filterMethod))
-            {
-                listFilterMethod = filterMethod;
-                if (filterMethod.IsStatic)
-                    listFilterTargetObject = null;
-                else
-                    listFilterTargetObject = GetParent(property);
-            }
-        }
-
         //todo: This is bad hotfix to make sure array elements are propertly indented, probably doesnt fully work
         bool doIndent = property.propertyPath.Contains("Array.data[");
         if (doIndent) EditorGUI.indentLevel++; //Also reduce indent at end of property
@@ -70,13 +51,13 @@ public class PolymorphicDrawer : PropertyDrawer
         if (property.propertyType != SerializedPropertyType.ManagedReference)
         {
             if (drawContent)
-            {
                 EditorGUI.PropertyField(position, property, label);
-            }
             EditorGUI.EndProperty();
             return;
         }
         bool hasValue = property.managedReferenceValue != null;
+
+
 
         // Get the currently assigned type (if any)
         Type currentType = GetManagedReferenceType(property);
@@ -95,6 +76,8 @@ public class PolymorphicDrawer : PropertyDrawer
             EditorGUI.EndProperty();
             return;
         }
+
+        
 
         List<Type> derivedTypes;
         cachedDerivedTypes.TryGetValue(currentType, out derivedTypes);
@@ -124,29 +107,12 @@ public class PolymorphicDrawer : PropertyDrawer
             popupStyleIfNull.fontSize += 2;
         }
 
-        //Filter Derived Types by defined filter method, if a filter method exists
-        derivedTypes = derivedTypes.Where(t => FilterTypes(t)).ToList();
-        
-
         // Create dropdown options from the derived types
         List<string> typeOptions = new List<string> { "--- No Type Selected ---" };
-        typeOptions.AddRange(derivedTypes.Select(t => t.Name));
+        typeOptions.AddRange(derivedTypes.Select(t => t.FullName));
 
         // Get the current type's index in the dropdown
-        int selectedIndex = hasValue ? typeOptions.IndexOf(currentType.Name) : 0;
-        
-        Color[] derivedTypeCustomColors =  GetTypeCustomColors(derivedTypes);
-        var typeColor = derivedTypeCustomColors[hasValue ? selectedIndex-1 : 0];
-        bool hasColor = (typeColor.a != 0);
-        var customStyle = new GUIStyle(EditorStyles.popup);
-        if (hasColor)
-        {
-            customStyle.normal.textColor = typeColor;
-            customStyle.active.textColor = typeColor;
-            customStyle.hover.textColor = typeColor;
-            customStyle.focused.textColor = typeColor;
-            customStyle.fontSize += 2;
-        }
+        int selectedIndex = hasValue ? typeOptions.IndexOf(currentType.FullName) : 0;
 
         // Draw the dropdown
         position.height = EditorGUIUtility.singleLineHeight;
@@ -154,12 +120,12 @@ public class PolymorphicDrawer : PropertyDrawer
         if (drawContent)
         {
             newSelectedIndex = EditorGUI.Popup(position, " ", selectedIndex, typeOptions.ToArray(),
-                (hasValue ? (hasColor ? customStyle : popupStyle) : popupStyleIfNull));
+                (hasValue ? popupStyle : popupStyleIfNull));
         }
         else
         {
             newSelectedIndex = EditorGUI.Popup(position, selectedIndex, typeOptions.ToArray(),
-                (hasValue ? (hasColor ? customStyle : popupStyle) : popupStyleIfNull));
+                (hasValue ? popupStyle : popupStyleIfNull));
         }
 
         // If the selected index changed, update the property
@@ -205,55 +171,6 @@ public class PolymorphicDrawer : PropertyDrawer
             .ToList();
     }
 
-    private Color[] GetTypeCustomColors(IEnumerable<Type> derivedTypes)
-    {
-        var colors = new Color[derivedTypes.Count()];
-        var colorAttributes = ReflectionCache.GetAttributeUsageInfos<PolymorphicClassColor>();
-        var types = derivedTypes.ToArray();
-        for (int i = 0; i < colors.Length; i++)
-        {
-            colors[i] = new Color(0,0,0,0);
-            
-            foreach (var colorAttribute in colorAttributes)
-            {
-                if (colorAttribute.Member.Equals(types[i].GetTypeInfo()))
-                {
-                    colors[i] = colorAttribute.As<PolymorphicClassColor>().color;
-                }
-            }
-        }
-        
-        
-        return colors;
-    }
-    
-    private bool FilterTypes(Type t)
-    {
-        if (t.Has_Attribute<HideInPolymorphicListAttribute>(false))
-            return false;
-
-        if (listFilterMethod == null)
-            return true;
-        if (listFilterTargetObject == null)
-            return true;
-
-        bool success;
-        try
-        {
-            success = (bool)listFilterMethod.Invoke(listFilterTargetObject, new[] { t });
-        }
-        catch
-        {
-            //Debug.Log("Filter Object : " + listFilterTargetObject.ToString());
-            //Debug.LogError("Filter Method assigned to Polymorphic Attribute " +
-            //    "must accept a Type as its only parameter and return a bool. Check method tagged: " +
-            //    $"\"{polymorphicAttribute.filterMethodReferenceTag}\"");
-            success = true;
-        }
-
-        return success;
-    }
-
     private Type GetManagedReferenceType(SerializedProperty property)
     {
         // If the property contains a valid reference, retrieve its type
@@ -291,7 +208,7 @@ public class PolymorphicDrawer : PropertyDrawer
 
     /// <remarks>Credit to whydoidoit on at 
     /// https://discussions.unity.com/t/get-the-instance-the-serializedproperty-belongs-to-in-a-custompropertydrawer/66954</remarks>
-    public static object GetParent(SerializedProperty prop)
+    public object GetParent(SerializedProperty prop)
     {
         var path = prop.propertyPath.Replace(".Array.data[", "[");
         object obj = prop.serializedObject.targetObject;
@@ -312,7 +229,7 @@ public class PolymorphicDrawer : PropertyDrawer
         return obj;
     }
 
-    public static object GetValue(object source, string name)
+    public object GetValue(object source, string name)
     {
         if (source == null)
             return null;
@@ -328,7 +245,7 @@ public class PolymorphicDrawer : PropertyDrawer
         return f.GetValue(source);
     }
 
-    public static object GetValue(object source, string name, int index)
+    public object GetValue(object source, string name, int index)
     {
         var enumerable = GetValue(source, name) as IEnumerable;
         var enm = enumerable.GetEnumerator();

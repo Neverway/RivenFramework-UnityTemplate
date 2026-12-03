@@ -12,7 +12,6 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEditor;
 using Neverway.Framework;
-using Neverway.Framework.ApplicationManagement;
 using Neverway.Framework.PawnManagement;
 
 namespace Neverway.Framework
@@ -133,9 +132,8 @@ namespace Neverway.Framework
                     Debug.LogError("GameInstance component not found on the prefab.");
                 }
 
-                ApplicationSettings applicationSettings = GetPrefabAtPath("GameInstance", SystemObjectsFolder)
-                    .GetComponent<ApplicationSettings>();
-                if (applicationSettings != null)
+                //ApplicationSettings applicationSettings = GetPrefabAtPath("GameInstance", SystemObjectsFolder).GetComponent<ApplicationSettings>();
+                /*if (applicationSettings != null)
                 {
                     GUILayout.Space(10);
                     EditorGUILayout.LabelField("Default Application Settings", EditorStyles.boldLabel);
@@ -144,7 +142,7 @@ namespace Neverway.Framework
                     //EditorGUILayout.LabelField("Window Mode", GUILayout.Width(120));
                     //EditorGUILayout.IntSlider(applicationSettings.defaultSettingsData.windowMode, 0,3);
                     EditorGUILayout.EndHorizontal();
-                }
+                }*/
             }
 
             GUILayout.Space(10);

@@ -27,6 +27,9 @@ public class Pawn_Spectator : Pawn
             if (_camera != null) _camera.enabled = (value == ControlMode.LocalPlayer);
         }
     }
+
+
+    public bool isPaused;
     
     [Header("Freecam Movement")]
     [Tooltip("Base movement speed in units per second")]
@@ -180,4 +183,11 @@ public class Pawn_Spectator : Pawn
 
 
     #endregion
+}
+
+public enum ControlMode
+{
+    LocalPlayer,
+    NetPlayer,
+    CPU
 }

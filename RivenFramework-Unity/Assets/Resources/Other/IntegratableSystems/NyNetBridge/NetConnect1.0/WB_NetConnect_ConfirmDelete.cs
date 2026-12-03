@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using RivenFramework;
 
 public class WB_NetConnect_ConfirmDelete : MonoBehaviour
 {

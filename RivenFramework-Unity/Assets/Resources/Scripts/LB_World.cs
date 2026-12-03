@@ -7,6 +7,9 @@
 //
 //====================================================================================================================//
 
+using System;
+using System.Collections;
+using RivenFramework;
 using UnityEngine;
 
 /// <summary>
@@ -24,6 +27,7 @@ public class LB_World : MonoBehaviour
 
     
     /*-----[ Internal Variables ]-------------------------------------------------------------------------------------*/
+    private bool createdHUD;
 
     
     /*-----[ Reference Variables ]------------------------------------------------------------------------------------*/
@@ -38,14 +42,17 @@ public class LB_World : MonoBehaviour
     #region=======================================( Functions )=======================================================//
     
     /*-----[ Mono Functions ]-----------------------------------------------------------------------------------------*/
-    private void Start()
+    private void FixedUpdate()
     {
-        widgetManager = FindObjectOfType<GI_WidgetManager>();
-        widgetManager.AddWidget(HUDWidgetPrefab);
+        if (!widgetManager) widgetManager = FindObjectOfType<GI_WidgetManager>();
+        else if (!createdHUD)
+        {
+            widgetManager.AddWidget(HUDWidgetPrefab);
+            createdHUD = true;
+        }
     }
     
     /*-----[ Internal Functions ]-------------------------------------------------------------------------------------*/
-    
     
     /*-----[ External Functions ]-------------------------------------------------------------------------------------*/
     
