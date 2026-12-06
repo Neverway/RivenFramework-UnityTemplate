@@ -2455,7 +2455,7 @@ PrefabInstance:
     - target: {fileID: 3308960203562383629, guid: 124c8ef24db47d946827e45b2e31cbc4,
         type: 3}
       propertyPath: m_Name
-      value: WB_Settings_Row (DyslexicFriendly) (1)
+      value: WB_Settings_Row (Speedrunner Mode)
       objectReference: {fileID: 0}
     - target: {fileID: 3308960203562383629, guid: 124c8ef24db47d946827e45b2e31cbc4,
         type: 3}
@@ -2475,12 +2475,12 @@ PrefabInstance:
     - target: {fileID: 6590716280109510810, guid: 124c8ef24db47d946827e45b2e31cbc4,
         type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6590716280109510810, guid: 124c8ef24db47d946827e45b2e31cbc4,
         type: 3}
       propertyPath: m_StringReference.m_TableEntryReference.m_KeyId
-      value: 9541754740736
+      value: 253340091007979520
       objectReference: {fileID: 0}
     - target: {fileID: 6590716280109510810, guid: 124c8ef24db47d946827e45b2e31cbc4,
         type: 3}
@@ -5693,6 +5693,21 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6590716280109510810, guid: 124c8ef24db47d946827e45b2e31cbc4,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6590716280109510810, guid: 124c8ef24db47d946827e45b2e31cbc4,
+        type: 3}
+      propertyPath: m_StringReference.m_TableEntryReference.m_KeyId
+      value: 253339882152611840
+      objectReference: {fileID: 0}
+    - target: {fileID: 6590716280109510810, guid: 124c8ef24db47d946827e45b2e31cbc4,
+        type: 3}
+      propertyPath: m_StringReference.m_TableReference.m_TableCollectionName
+      value: GUID:a0c347858c235e5d7bf0f2ce5c61182a
+      objectReference: {fileID: 0}
     - target: {fileID: 7835068155761899051, guid: 124c8ef24db47d946827e45b2e31cbc4,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -8014,6 +8029,21 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6590716280109510810, guid: 124c8ef24db47d946827e45b2e31cbc4,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6590716280109510810, guid: 124c8ef24db47d946827e45b2e31cbc4,
+        type: 3}
+      propertyPath: m_StringReference.m_TableEntryReference.m_KeyId
+      value: 253339798698545152
+      objectReference: {fileID: 0}
+    - target: {fileID: 6590716280109510810, guid: 124c8ef24db47d946827e45b2e31cbc4,
+        type: 3}
+      propertyPath: m_StringReference.m_TableReference.m_TableCollectionName
+      value: GUID:a0c347858c235e5d7bf0f2ce5c61182a
+      objectReference: {fileID: 0}
     - target: {fileID: 7835068155761899051, guid: 124c8ef24db47d946827e45b2e31cbc4,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -9087,6 +9117,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 380153632434294343, guid: 4be66c47d5465729bb297c29686a6e62,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2990690393099485518, guid: 4be66c47d5465729bb297c29686a6e62,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -9111,6 +9146,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3724528180268086352, guid: 4be66c47d5465729bb297c29686a6e62,
+        type: 3}
+      propertyPath: m_text
+      value: View
       objectReference: {fileID: 0}
     - target: {fileID: 6566004117137255638, guid: 4be66c47d5465729bb297c29686a6e62,
         type: 3}

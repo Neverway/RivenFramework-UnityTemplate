@@ -399,6 +399,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: Button (Graphics)
       objectReference: {fileID: 0}
+    - target: {fileID: 6813344120761707846, guid: 2a23909cb52bd5525a5f884829046cb4,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528718346412545873, guid: 2a23909cb52bd5525a5f884829046cb4,
+        type: 3}
+      propertyPath: m_text
+      value: Graphics
+      objectReference: {fileID: 0}
     - target: {fileID: 8165373038314050965, guid: 2a23909cb52bd5525a5f884829046cb4,
         type: 3}
       propertyPath: m_Pivot.x
