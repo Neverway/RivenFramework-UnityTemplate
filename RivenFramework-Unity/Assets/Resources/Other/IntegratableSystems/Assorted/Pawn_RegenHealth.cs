@@ -10,6 +10,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using RivenFramework;
 
 public class Pawn_RegenHealth : MonoBehaviour
 {
@@ -45,7 +46,7 @@ public class Pawn_RegenHealth : MonoBehaviour
 
 
     /*-----[ Internal Functions ]-------------------------------------------------------------------------------------*/
-    private void RegenHealth(DamageInfo _damageInfo)
+    private void RegenHealth()
     {
         StopAllCoroutines();
         StartCoroutine(RegenDelay());

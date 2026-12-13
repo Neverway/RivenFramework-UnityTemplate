@@ -708,6 +708,12 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1021060626462872164}
   m_SourcePrefab: {fileID: 100100000, guid: 9ed3a4da35b3ca57e9b7424f51915e87, type: 3}
+--- !u!1 &2268072895488361296 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2043274585485759280, guid: 9ed3a4da35b3ca57e9b7424f51915e87,
+    type: 3}
+  m_PrefabInstance: {fileID: 226019050376974432}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2451975228096758525 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2388545363728601757, guid: 9ed3a4da35b3ca57e9b7424f51915e87,
@@ -726,15 +732,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 457089404121848b58ee2475d6969765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  guid: 
   id: FP_NPC_Wolf
   displayName: Wolf
-  uniqueId: 
-  isPaused: 0
+  tags: []
+  team: {fileID: 0}
   isDead: 0
   despawnOnDeath: 1
   despawnOnDeathDelay: 3
+  isPlayerControlled: 0
   viewPoint: {fileID: 0}
   physObjectAttachmentPoint: {fileID: 3063684271374201707}
+  platformYOffset: 0
   visiblePawns: []
   visibleHostiles: []
   visibleAllies: []
@@ -763,6 +772,11 @@ MonoBehaviour:
     groundDrag: 8
     airDrag: 0
     slopeDrag: 8
+    abhSpeedCap: 20
+    abhCrouchSpeedCap: 12
+    abhCorrectionStrength: 0.1
+    airStrafeAcceleration: 2.5
+    airStrafeMaxSpeed: 30
     slopeCheckDistance: 0.3
     groundMask:
       serializedVersion: 2
@@ -770,6 +784,7 @@ MonoBehaviour:
     groundCheckRadius: 0.25
     groundCheckOffset: {x: 0, y: 0, z: 0}
     jumpForce: 2600
+    coyoteTime: 0.15
     headCheckRadius: 0.25
     headCheckOffset: {x: 0, y: 1.75, z: 0}
     headCheckDistance: 0.5
@@ -777,6 +792,7 @@ MonoBehaviour:
     crouchColliderOffset: {x: 0, y: 0.25, z: 0}
   physicsbody: {fileID: 0}
   interactionPrefab: {fileID: 0}
+  bodyCollider: {fileID: 2268072895488361296}
   logBehaviour: 0
 --- !u!114 &3063684271374201707 stripped
 MonoBehaviour:

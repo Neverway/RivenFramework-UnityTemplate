@@ -16,6 +16,7 @@ using UnityEngine.Events;
 using Random = UnityEngine.Random;
 
 // ReSharper disable once HollowTypeName
+[Todo_AddComments("Ported from AuHo, Needs tidying")]
 public class GI_TextboxManager : MonoBehaviour
 {
     #region========================================( Variables )======================================================//
@@ -24,13 +25,8 @@ public class GI_TextboxManager : MonoBehaviour
 
 
     /*-----[ External Variables ]-------------------------------------------------------------------------------------*/
-    [Box] public TextEvent currentTextEvent;
+    [ErryBox] public TextEvent currentTextEvent;
     public bool HasActiveTextEvent => textEventActive;
-    
-    // Subscription actions for new Sequence Event System
-    public Action OnTextboxStarted;
-    public Action OnPrintFrameCompleted;
-    public Action OnTextboxEnded;
 
     /*-----[ Internal Variables ]-------------------------------------------------------------------------------------*/
     public bool _textEventActive;
@@ -63,7 +59,6 @@ public class GI_TextboxManager : MonoBehaviour
     [SerializeField] private float chatterPitchMax;
 
     [SerializeField] private bool useConsistentChatterLanguage;
-    private InputActions.TopDownActions inputActions;
 
 
     #endregion
@@ -74,9 +69,6 @@ public class GI_TextboxManager : MonoBehaviour
     /*-----[ Mono Functions ]-----------------------------------------------------------------------------------------*/
     private void Start()
     {
-        // Setup inputs
-        inputActions = new InputActions().TopDown;
-        inputActions.Enable();
     }
 
 
@@ -101,17 +93,23 @@ public class GI_TextboxManager : MonoBehaviour
             // Handel pressing the skip text button
             if (currentEventFrame.preventTextSkipping is false)
             {
-                if (inputActions.Action.WasPressedThisFrame()) currentTextTypeDelay = skippingTextTypeDelay;
-                if (inputActions.Action.WasReleasedThisFrame()) currentTextTypeDelay = normalTextTypeDelay;
+                // TODO Inputs don't exist on the GI in CorGeo
+                /*
+                if (GameInstance.Inputs.Action.WasPressedThisFrame()) currentTextTypeDelay = skippingTextTypeDelay;
+                if (GameInstance.Inputs.Action.WasReleasedThisFrame()) currentTextTypeDelay = normalTextTypeDelay;
+                */
             }
-            
+
             // Handel move next frame inputs
             if (currentEventFrame.preventTextContinuing is false)
             {
-                if (inputActions.Interact.WasPressedThisFrame() && currentlyPrinting is false)
+                // TODO Inputs don't exist on the GI in CorGeo
+                /*
+                if (GameInstance.Inputs.Interact.WasPressedThisFrame() && currentlyPrinting is false)
                 {
                     PrintNextFrame();
                 }
+                */
             }
         }
     }
@@ -125,7 +123,6 @@ public class GI_TextboxManager : MonoBehaviour
         
         // Display the first frame
         currentFrame = -1;
-        OnTextboxStarted?.Invoke();
         PrintNextFrame();
         
         // Enable inputs to move next
@@ -150,15 +147,18 @@ public class GI_TextboxManager : MonoBehaviour
         if (MoveNext())
         {
             var currentEventFrame = currentTextEvent.frames[currentFrame];
-            StartCoroutine(TypeText(currentEventFrame.chatContent, currentEventFrame.OnFrameStarted, currentEventFrame.OnFrameCompleted));
+            StartCoroutine(TypeText(currentEventFrame.chatContent, currentEventFrame.OnFrameCompleted, currentEventFrame.speechEmissionPoint));
         }
     }
 
-    private IEnumerator TypeText(string _fullTextContent, UnityEvent _onFrameStarted, UnityEvent _onFrameCompleted)
+    private IEnumerator TypeText(string _fullTextContent, UnityEvent _onFrameCompleted, Transform _emissionPoint = null)
     {
-        _onFrameStarted.Invoke();
         // Set Displaymode
         textbox.displayMode = currentTextEvent.frames[currentFrame].displayMode;
+        
+        // Set anchor and speech style
+        textbox.speechEmissionPoint = _emissionPoint;
+        textbox.SetSpeechStyle(currentTextEvent.frames[currentFrame].SpeechStyle);
         
         // Get voice override, if there is one
         var characterVoice = currentTextEvent.frames[currentFrame].chatterVoice;
@@ -197,9 +197,12 @@ public class GI_TextboxManager : MonoBehaviour
         currentlyPrinting = false;
 
         _onFrameCompleted.Invoke();
-        OnPrintFrameCompleted?.Invoke();
-        
-        if (currentTextEvent.frames[currentFrame].autoProgressOnComplete) PrintNextFrame();
+
+        if (currentTextEvent.frames[currentFrame].autoProgressOnComplete)
+        {
+            yield return new WaitForSeconds(currentTextEvent.frames[currentFrame].autoProgressDelay);
+            PrintNextFrame();
+        }
     }
 
     /// <returns>True if currently inside a special markup</returns>
@@ -351,7 +354,7 @@ public class GI_TextboxManager : MonoBehaviour
                 chatterAudioSource.pitch = Random.Range(chatterPitchMin, chatterPitchMax);
             }
             // Play
-            chatterAudioSource.PlayOneShot(currentTextChatter);
+            if (currentTextChatter) chatterAudioSource.PlayOneShot(currentTextChatter);
         }
     }
     
@@ -367,7 +370,6 @@ public class GI_TextboxManager : MonoBehaviour
         textEventActive = false;
         Destroy(textbox.gameObject);
         currentTextEvent.OnFinish?.Invoke();
-        OnTextboxEnded?.Invoke();
         Clear();
         return false;
     }
@@ -428,21 +430,19 @@ public class TextFrames
         this.chatContent = chatContent;
     }
 
-    [TextArea] public string chatContent;
-    [Header("Character")] 
     public string name;
+    [TextArea] public string chatContent;
     public Sprite portrait;
-    public Char_PortraitProfile portraitProfile;
-    public Char_PortraitEmotionReference portraitEmotionReference;
-    
-    [HideInInspector] public Char_ChatterVoice chatterVoice;
-    [HideInInspector] public UnityEvent OnFrameStarted = new UnityEvent();
-    [HideInInspector] public UnityEvent OnFrameCompleted = new UnityEvent();
+    public SpeechStyle SpeechStyle;
+    public Char_ChatterVoice chatterVoice;
+    public UnityEvent OnFrameCompleted = new UnityEvent();
     [Header("Frame Settings")] 
     public TextboxDisplayMode displayMode;
     public bool preventTextSkipping;
     public bool preventTextContinuing;
     public bool autoProgressOnComplete;
+    public float autoProgressDelay = 2f;
+    public Transform speechEmissionPoint;
 }
 
 
@@ -465,8 +465,19 @@ public class TextEvent
 public enum TextboxDisplayMode
 {
     monologue,
+    dialogueNoPortrait,
     dialogue,
     shopMono,
     shopDia,
     centered,
+}
+
+public enum SpeechStyle
+{
+    normal,
+    yelling,
+    announcement,
+    whispering,
+    thought,
+    radio
 }
